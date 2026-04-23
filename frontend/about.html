@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Local Service Help</title>
+  <link rel="stylesheet" href="about.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<div class="navbar" id="navbar">
+  <div class="nav-left">
+    <h2 class="logo">&#9889; Local Service Help</h2>
+  </div>
+  <div class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="job-seeker.html">Job Seeker</a>
+    <a href="admin.html" class="nav-admin">Admin</a>
+    <a href="login.html">Login</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">&#127968; About Local Service Help</span>
+      <h1>Empowering Homes with<br/>Trusted Local Services</h1>
+      <p>We connect people with skilled local professionals for fast, safe, and affordable home services — right at your doorstep.</p>
+    </div>
+  </section>
+ 
+  <!-- ABOUT -->
+  <section class="about reveal">
+    <div class="section-title">
+      <span>Who We Are</span>
+      <h2>Built for Trust &amp; Convenience</h2>
+      <p>Local Service Help is a college project platform designed to simplify how people find and book skilled home service professionals in their area.</p>
+    </div>
+ 
+    <div class="about-cards">
+      <div class="about-card left-card">
+        <div class="about-icon">&#127919;</div>
+        <div class="about-text">
+          <h3>Our Mission</h3>
+          <p>To bridge the gap between customers and skilled local professionals — making home services accessible, reliable, and completely stress-free for every household.</p>
+          <div class="card-chips">
+            <span>&#9989; Verified Pros</span>
+            <span>&#128197; Easy Booking</span>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="about-card right-card">
+        <div class="about-text">
+          <h3>Our Vision</h3>
+          <p>A future where every home service is just one click away — transparent, affordable, and delivered by trusted experts who treat your home like their own.</p>
+          <div class="card-chips">
+            <span>&#128176; Fair Pricing</span>
+            <span>&#127968; Doorstep Service</span>
+          </div>
+        </div>
+        <div class="about-icon">&#128149;</div>
+      </div>
+ 
+      <div class="about-card left-card">
+        <div class="about-icon">&#128737;</div>
+        <div class="about-text">
+          <h3>Our Promise</h3>
+          <p>Every professional on our platform is carefully background-checked and skill-verified. We stand behind every booking with our quality guarantee and free re-visit policy.</p>
+          <div class="card-chips">
+            <span>&#128203; ID Verified</span>
+            <span>&#128260; Free Re-visit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- IMPACT / JOURNEY -->
+  <section class="impact-section reveal">
+    <div class="section-title">
+      <span>Our Journey</span>
+      <h2>What Makes Us Different</h2>
+      <p>Four pillars that define how we deliver better home service experiences every single day.</p>
+    </div>
+ 
+    <div class="timeline">
+      <div class="timeline-line"></div>
+      <div class="timeline-progress" id="timeline-progress"></div>
+      <div class="timeline-point active" onclick="changeImpact(0)">
+        <div class="circle">1</div>
+        <p>Services</p>
+      </div>
+      <div class="timeline-point" onclick="changeImpact(1)">
+        <div class="circle">2</div>
+        <p>Experts</p>
+      </div>
+      <div class="timeline-point" onclick="changeImpact(2)">
+        <div class="circle">3</div>
+        <p>Speed</p>
+      </div>
+      <div class="timeline-point" onclick="changeImpact(3)">
+        <div class="circle">4</div>
+        <p>Growth</p>
+      </div>
+    </div>
+ 
+    <div class="impact-content">
+      <div class="impact-image">
+        <img id="impact-img" src="" alt="Impact"/>
+      </div>
+      <div class="impact-text">
+        <span class="mini-tag">Impact Highlight</span>
+        <h3 id="impact-title"></h3>
+        <p id="impact-text"></p>
+        <div class="impact-bullets" id="impact-bullets"></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- WHY CHOOSE US -->
+  <section class="why reveal">
+    <div class="section-title">
+      <span>Why Us</span>
+      <h2>Why Choose Local Service Help?</h2>
+      <p>We built this platform around one simple idea — you deserve a home service experience that is fast, honest, and reliable.</p>
+    </div>
+ 
+    <div class="why-grid">
+      <div class="why-box">
+        <div class="why-icon">&#9989;</div>
+        <h3>Verified Professionals</h3>
+        <p>Every professional on our platform goes through background verification, skill assessment, and ID check before they can accept bookings.</p>
+      </div>
+      <div class="why-box">
+        <div class="why-icon">&#9889;</div>
+        <h3>Same-Day Service</h3>
+        <p>Book in under 2 minutes and get a confirmed professional at your door the same day. No long waiting periods or complicated scheduling.</p>
+      </div>
+      <div class="why-box">
+        <div class="why-icon">&#128176;</div>
+        <h3>Transparent Pricing</h3>
+        <p>No hidden charges or surprises. You see the full price before you book. Pay only after the job is done to your satisfaction.</p>
+      </div>
+      <div class="why-box">
+        <div class="why-icon">&#128222;</div>
+        <h3>24/7 Support</h3>
+        <p>Our support team is available round the clock to help you with bookings, questions, or concerns — whenever you need us.</p>
+      </div>
+      <div class="why-box">
+        <div class="why-icon">&#128260;</div>
+        <h3>Free Re-visit Policy</h3>
+        <p>Not satisfied? We offer a free re-visit within 30 days of your booking so the job gets done right — no extra cost to you.</p>
+      </div>
+      <div class="why-box">
+        <div class="why-icon">&#127968;</div>
+        <h3>Local First</h3>
+        <p>We prioritize connecting you with professionals from your own area — faster response times, lower travel costs, and community support.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FAQ -->
+  <section class="faq reveal">
+    <div class="section-title">
+      <span>FAQs</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Common questions from users before they book their first service.</p>
+    </div>
+ 
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">
+        <h4>How do you verify professionals on the platform?</h4>
+        <span>+</span>
+      </div>
+      <p>All professionals go through a multi-step verification process — Aadhaar/ID check, skill assessment, and background screening before they appear on the platform.</p>
+    </div>
+ 
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">
+        <h4>How quickly can I get a service booked?</h4>
+        <span>+</span>
+      </div>
+      <p>Booking takes under 2 minutes. Select your service, pick a time slot, enter your address, and confirm. A verified professional will be assigned immediately.</p>
+    </div>
+ 
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">
+        <h4>Do I pay before or after the service?</h4>
+        <span>+</span>
+      </div>
+      <p>You pay only after the service is completed and you are satisfied. No advance payment is required — this keeps things fair and stress-free for you.</p>
+    </div>
+ 
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">
+        <h4>What if I am not happy with the service?</h4>
+        <span>+</span>
+      </div>
+      <p>We have a free re-visit policy within 30 days. If the job wasn't done right, we send the professional back at no extra cost to fix it properly.</p>
+    </div>
+ 
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">
+        <h4>Can I join as a service professional?</h4>
+        <span>+</span>
+      </div>
+      <p>Yes! Head to the Job Seeker page, fill in your details and skills, and submit your registration. We review and verify profiles before approving them.</p>
+    </div>
+  </section>
+ 
+  <script src="about.js"></script>
+</body>
+</html>
+

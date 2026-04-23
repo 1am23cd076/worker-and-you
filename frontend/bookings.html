@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Booking Confirmed — Local Service Help</title>
+<link rel="stylesheet" href="bookings.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+<button class="back-btn" onclick="history.back()">&#8592; Back</button>
+ 
+<div class="page">
+ 
+  <!-- SUCCESS ANIMATION -->
+  <div class="success-wrap">
+    <div class="check-circle">
+      <svg viewBox="0 0 52 52" class="check-svg">
+        <circle class="check-ring" cx="26" cy="26" r="24"/>
+        <path class="check-tick" d="M14 27 l8 8 l16-16"/>
+      </svg>
+    </div>
+    <h1>Booking Confirmed!</h1>
+    <p class="conf-sub">Your booking has been received. A verified professional will be assigned shortly.</p>
+    <div class="ref-badge">
+      Booking Ref: <strong id="refNum">LSH-000000</strong>
+      <button onclick="copyRef(this)" title="Copy">&#128203;</button>
+    </div>
+  </div>
+ 
+  <!-- BOOKING SUMMARY -->
+  <div class="summary-card">
+    <div class="sc-head"><span class="sc-tag">&#128203; Booking Summary</span></div>
+    <div class="sc-rows">
+      <div class="sc-row"><span class="sc-label">Service</span><span class="sc-val" id="scService">—</span></div>
+      <div class="sc-row"><span class="sc-label">Plan</span><span class="sc-val" id="scPlan">—</span></div>
+      <div class="sc-row"><span class="sc-label">Name</span><span class="sc-val" id="scName">—</span></div>
+      <div class="sc-row"><span class="sc-label">Phone</span><span class="sc-val" id="scPhone">—</span></div>
+      <div class="sc-row"><span class="sc-label">Date</span><span class="sc-val" id="scDate">—</span></div>
+      <div class="sc-row"><span class="sc-label">Time Slot</span><span class="sc-val" id="scTime">—</span></div>
+      <div class="sc-row"><span class="sc-label">Address</span><span class="sc-val" id="scAddr">—</span></div>
+      <div class="sc-row sc-total">
+        <span class="sc-label">Estimated Cost</span>
+        <span class="sc-val price" id="scPrice">—</span>
+      </div>
+    </div>
+    <div class="pay-note">&#128176; Choose payment method below</div>
+  </div>
+ 
+  <!-- PAYMENT SECTION -->
+  <div class="payment-section" id="paymentSection">
+    <div class="sc-head" style="margin-bottom:16px;">
+      <span class="sc-tag">&#128179; Payment</span>
+    </div>
+ 
+    <!-- TABS -->
+    <div class="pay-tabs">
+      <button class="pay-tab active" onclick="switchTab('upi',this)">&#128247; UPI</button>
+      <button class="pay-tab" onclick="switchTab('card',this)">&#128179; Card</button>
+      <button class="pay-tab" onclick="switchTab('netbanking',this)">&#127968; Net Banking</button>
+      <button class="pay-tab" onclick="switchTab('cod',this)">&#128176; Cash</button>
+    </div>
+ 
+    <!-- UPI -->
+    <div class="tab-content active" id="tab-upi">
+      <p class="tab-instruction">Select a UPI app or enter your UPI ID to continue.</p>
+      <div class="upi-apps">
+        <div class="upi-app" onclick="selectUPI(this,'Google Pay')">
+          <div class="upi-icon" style="background:#4285f4;">G</div><span>Google Pay</span>
+        </div>
+        <div class="upi-app" onclick="selectUPI(this,'PhonePe')">
+          <div class="upi-icon" style="background:#5f259f;">P</div><span>PhonePe</span>
+        </div>
+        <div class="upi-app" onclick="selectUPI(this,'Paytm')">
+          <div class="upi-icon" style="background:#00baf2;">P</div><span>Paytm</span>
+        </div>
+        <div class="upi-app" onclick="selectUPI(this,'BHIM')">
+          <div class="upi-icon" style="background:#f97316;">B</div><span>BHIM</span>
+        </div>
+      </div>
+      <div class="upi-divider">— OR enter UPI ID —</div>
+      <div class="input-wrap">
+        <input type="text" id="upiId" placeholder="yourname@upi" class="pay-input" oninput="onUpiIdType()"/>
+        <button class="verify-btn" onclick="verifyUPI()">Verify</button>
+      </div>
+      <div class="verify-msg" id="upiMsg"></div>
+      <!-- inline error for UPI -->
+      <div class="inline-err" id="upiErr"></div>
+    </div>
+ 
+    <!-- CARD -->
+    <div class="tab-content" id="tab-card">
+      <p class="tab-instruction">Enter your card details to continue.</p>
+      <div class="card-preview">
+        <div class="card-chip">&#9646;&#9646;</div>
+        <div class="card-num" id="previewNum">•••• •••• •••• ••••</div>
+        <div class="card-bottom">
+          <div><div class="card-lbl">Card Holder</div><div class="card-name" id="previewName">YOUR NAME</div></div>
+          <div><div class="card-lbl">Expires</div><div class="card-exp" id="previewExp">MM/YY</div></div>
+          <div class="card-type">VISA</div>
+        </div>
+      </div>
+      <div class="card-fields">
+        <div class="field">
+          <label>Card Number</label>
+          <input type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" class="pay-input" oninput="formatCard(this)"/>
+        </div>
+        <div class="field">
+          <label>Card Holder Name</label>
+          <input type="text" id="cardName" placeholder="Name on card" class="pay-input" oninput="document.getElementById('previewName').textContent=this.value.toUpperCase()||'YOUR NAME'"/>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Expiry</label><input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" class="pay-input" oninput="formatExpiry(this)"/></div>
+          <div class="field"><label>CVV</label><input type="password" id="cardCvv" placeholder="•••" maxlength="3" class="pay-input"/></div>
+        </div>
+      </div>
+      <div class="inline-err" id="cardErr"></div>
+    </div>
+ 
+    <!-- NET BANKING -->
+    <div class="tab-content" id="tab-netbanking">
+      <p class="tab-instruction">Select your bank to continue. You will be redirected to your bank's secure portal.</p>
+      <div class="bank-grid">
+        <div class="bank-item" onclick="selectBank(this,'SBI')"><div class="bank-icon" style="background:#003087;">SBI</div><span>State Bank</span></div>
+        <div class="bank-item" onclick="selectBank(this,'HDFC')"><div class="bank-icon" style="background:#e31837;">HDFC</div><span>HDFC Bank</span></div>
+        <div class="bank-item" onclick="selectBank(this,'ICICI')"><div class="bank-icon" style="background:#f58220;">ICICI</div><span>ICICI Bank</span></div>
+        <div class="bank-item" onclick="selectBank(this,'Axis')"><div class="bank-icon" style="background:#971b2f;">Axis</div><span>Axis Bank</span></div>
+        <div class="bank-item" onclick="selectBank(this,'Kotak')"><div class="bank-icon" style="background:#e31837;">KMB</div><span>Kotak Bank</span></div>
+        <div class="bank-item" onclick="selectBank(this,'PNB')"><div class="bank-icon" style="background:#003087;">PNB</div><span>Punjab NB</span></div>
+      </div>
+      <div class="inline-err" id="nbErr"></div>
+      <div class="nb-redirect-note">&#128274; You will be securely redirected to your bank's login page.</div>
+    </div>
+ 
+    <!-- CASH -->
+    <div class="tab-content" id="tab-cod">
+      <div class="cod-box">
+        <div class="cod-icon">&#128176;</div>
+        <h3>Pay After Service</h3>
+        <p>No advance payment needed. Pay cash or UPI directly to the professional after the service is done.</p>
+        <div class="cod-chips">
+          <span>&#9989; No advance needed</span>
+          <span>&#128176; Pay after service</span>
+          <span>&#128274; 100% safe</span>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="secure-note">&#128274; 100% Secure · SSL Encrypted</div>
+    <button class="pay-now-btn" id="payNowBtn" onclick="processPayment()">
+      &#128274; Pay <span id="payBtnAmt"></span>
+    </button>
+  </div>
+ 
+  <!-- WHAT HAPPENS NEXT -->
+  <div class="next-steps">
+    <h3>What Happens Next?</h3>
+    <div class="steps-row">
+      <div class="ns-step"><div class="ns-num">1</div><div class="ns-text"><strong>Professional Assigned</strong><span>A verified pro is matched within minutes.</span></div></div>
+      <div class="ns-arrow">&#8594;</div>
+      <div class="ns-step"><div class="ns-num">2</div><div class="ns-text"><strong>You'll Be Called</strong><span>Pro calls to confirm the visit time.</span></div></div>
+      <div class="ns-arrow">&#8594;</div>
+      <div class="ns-step"><div class="ns-num">3</div><div class="ns-text"><strong>Service Done</strong><span>Pro arrives & completes the job.</span></div></div>
+      <div class="ns-arrow">&#8594;</div>
+      <div class="ns-step"><div class="ns-num">4</div><div class="ns-text"><strong>Rate &amp; Review</strong><span>Share your experience.</span></div></div>
+    </div>
+  </div>
+ 
+  <!-- ACTION BUTTONS -->
+  <div class="action-btns">
+    <button class="btn-call" onclick="callSupport()">&#128222; Call Support</button>
+    <button class="btn-track" onclick="window.location.href='booking-status.html'">&#128205; Track Booking</button>
+    <button class="btn-home" onclick="window.location.href='index.html'">&#127968; Back to Home</button>
+    <button class="btn-services" onclick="window.location.href='services.html'">&#128269; Book Another</button>
+  </div>
+ 
+  <!-- POLICIES -->
+  <div class="policies">
+    <div class="policy-chip">&#128260; Free Re-visit within 30 days</div>
+    <div class="policy-chip">&#10060; Free Cancellation anytime</div>
+    <div class="policy-chip">&#128737; Verified Professional</div>
+    <div class="policy-chip">&#128176; Pay After Service</div>
+  </div>
+ 
+</div>
+ 
+<!-- PROCESSING OVERLAY -->
+<div class="processing-overlay" id="processingOverlay">
+  <div class="processing-box">
+    <div class="proc-spinner"></div>
+    <div class="proc-title">Processing Payment...</div>
+    <div class="proc-sub" id="procSub">Connecting to payment gateway</div>
+    <div class="proc-steps" id="procSteps"></div>
+  </div>
+</div>
+ 
+<!-- SUCCESS OVERLAY -->
+<div class="pay-success-overlay" id="paySuccessOverlay">
+  <div class="pay-success-box">
+    <div class="success-anim">
+      <svg viewBox="0 0 52 52" width="80" height="80">
+        <circle fill="none" stroke="#22c55e" stroke-width="3" cx="26" cy="26" r="24" stroke-dasharray="160" stroke-dashoffset="160" style="animation:drawR .6s ease forwards .1s;"/>
+        <path fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M14 27 l8 8 l16-16" stroke-dasharray="50" stroke-dashoffset="50" style="animation:drawT .4s ease forwards .7s;"/>
+      </svg>
+    </div>
+    <h2>Payment Successful! &#127881;</h2>
+    <p id="paySuccessMsg">Your payment has been processed successfully.</p>
+    <div class="receipt-box">
+      <div class="receipt-row"><span>Transaction ID</span><strong id="txnId">—</strong></div>
+      <div class="receipt-row"><span>Amount Paid</span><strong id="txnAmt" style="color:#22c55e;">—</strong></div>
+      <div class="receipt-row"><span>Payment Method</span><strong id="txnMethod">—</strong></div>
+      <div class="receipt-row"><span>Status</span><strong style="color:#22c55e;">✓ Success</strong></div>
+    </div>
+    <div class="pay-success-btns">
+      <button onclick="window.location.href='booking-status.html'" class="track-btn">&#128205; Track Booking</button>
+      <button onclick="window.location.href='index.html'" class="home-btn2">&#127968; Go Home</button>
+    </div>
+  </div>
+</div>
+ 
+<script>
+// ── LOAD DATA ─────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  let ref = localStorage.getItem('bookingRef');
+  if (!ref) {
+    ref = 'LSH-' + Math.floor(100000 + Math.random() * 900000);
+    localStorage.setItem('bookingRef', ref); // FIX: save ref so it doesn't change on refresh
+  }
+ 
+  const service = localStorage.getItem('serviceName')  || 'Home Service';
+  const price   = localStorage.getItem('servicePrice') || '—';
+  const name    = localStorage.getItem('bookingName')  || '—';
+  const phone   = localStorage.getItem('bookingPhone') || '—';
+  const date    = localStorage.getItem('bookingDate')  || '—';
+  const time    = localStorage.getItem('bookingTime')  || '—';
+  const addr    = localStorage.getItem('bookingAddr')  || '—';
+  const plan    = localStorage.getItem('bookingPlan')  || '—';
+ 
+  document.getElementById('refNum').textContent    = ref;
+  document.getElementById('scService').textContent = service.replace(/\b\w/g, c => c.toUpperCase());
+  document.getElementById('scPlan').textContent    = plan;
+  document.getElementById('scName').textContent    = name;
+  document.getElementById('scPhone').textContent   = phone;
+  document.getElementById('scAddr').textContent    = addr;
+  document.getElementById('scPrice').textContent   = price;
+  document.getElementById('txnAmt').textContent    = price;
+ 
+  // FIX: show "Confirm Booking" if no price, else show price
+  document.getElementById('payBtnAmt').textContent = (price && price !== '—') ? price : '';
+ 
+  let displayDate = date;
+  try {
+    if (date && date !== '—') {
+      displayDate = new Date(date).toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }
+  } catch(e) {}
+  document.getElementById('scDate').textContent = displayDate;
+  document.getElementById('scTime').textContent = time;
+ 
+  if (plan === '—') document.getElementById('scPlan').closest('.sc-row').style.display = 'none';
+});
+ 
+// FIX: pass button element directly instead of relying on global event object
+function copyRef(btn) {
+  const ref = document.getElementById('refNum').textContent;
+  navigator.clipboard.writeText(ref).catch(() => {});
+  btn.textContent = '✓';
+  setTimeout(() => { btn.textContent = '📋'; }, 1500);
+}
+ 
+function callSupport() { window.location.href = 'tel:+919876543210'; }
+ 
+// ── PAYMENT ───────────────────────────────────────────────────
+let currentTab = 'upi';
+let selectedUPI = null;       // FIX: start as null — user must actively choose
+let selectedBankNm = null;    // FIX: start as null — user must actively choose
+let upiVerified = false;
+ 
+function clearErrors() {
+  ['upiErr','cardErr','nbErr'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = ''; el.style.display = 'none'; }
+  });
+}
+ 
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  if (el) { el.textContent = '⚠ ' + msg; el.style.display = 'block'; }
+}
+ 
+function switchTab(tab, btn) {
+  currentTab = tab;
+  clearErrors();
+  document.querySelectorAll('.pay-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+  const price = document.getElementById('scPrice').textContent;
+  if (tab === 'cod') {
+    document.getElementById('payBtnAmt').textContent = '— Confirm Cash Booking';
+    document.getElementById('payNowBtn').innerHTML = '&#128176; Confirm Cash Booking';
+  } else {
+    document.getElementById('payNowBtn').innerHTML = '&#128274; Pay <span id="payBtnAmt">' + price + '</span>';
+  }
+}
+ 
+// FIX: clear UPI ID and unverify when user picks an app
+function selectUPI(el, name) {
+  document.querySelectorAll('.upi-app').forEach(a => a.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedUPI = name;
+  upiVerified = false;
+  document.getElementById('upiId').value = '';
+  document.getElementById('upiMsg').textContent = '';
+  document.getElementById('upiMsg').className = 'verify-msg';
+  clearErrors();
+}
+ 
+// FIX: when user types in UPI ID, deselect any chosen app
+function onUpiIdType() {
+  if (document.getElementById('upiId').value.trim()) {
+    document.querySelectorAll('.upi-app').forEach(a => a.classList.remove('selected'));
+    selectedUPI = null;
+    upiVerified = false;
+  }
+  clearErrors();
+}
+ 
+function verifyUPI() {
+  const id  = document.getElementById('upiId').value.trim();
+  const msg = document.getElementById('upiMsg');
+  if (!id) { msg.textContent = 'Please enter UPI ID'; msg.className = 'verify-msg err'; return; }
+  if (!id.includes('@')) { msg.textContent = '❌ Invalid UPI ID format'; msg.className = 'verify-msg err'; upiVerified = false; return; }
+  msg.textContent = 'Verifying...'; msg.className = 'verify-msg';
+  setTimeout(() => {
+    msg.textContent = '✓ UPI ID verified!';
+    msg.className = 'verify-msg ok';
+    selectedUPI = id;
+    upiVerified = true;
+  }, 1200);
+}
+ 
+function selectBank(el, name) {
+  document.querySelectorAll('.bank-item').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedBankNm = name;
+  clearErrors();
+}
+ 
+function formatCard(input) {
+  let val = input.value.replace(/\D/g, '').substring(0, 16);
+  input.value = val.replace(/(.{4})/g, '$1 ').trim();
+  const p = val.padEnd(16, '•');
+  document.getElementById('previewNum').textContent = p.replace(/(.{4})/g, '$1 ').trim();
+}
+ 
+function formatExpiry(input) {
+  let val = input.value.replace(/\D/g, '');
+  if (val.length >= 2) val = val.substring(0, 2) + '/' + val.substring(2, 4);
+  input.value = val;
+  document.getElementById('previewExp').textContent = val || 'MM/YY';
+}
+ 
+// FIX: validate expiry month and year properly
+function isExpiryValid(val) {
+  if (val.length < 5) return false;
+  const parts = val.split('/');
+  const month = parseInt(parts[0], 10);
+  const year  = parseInt('20' + parts[1], 10);
+  if (month < 1 || month > 12) return false;
+  const now = new Date();
+  const expDate = new Date(year, month - 1, 1);
+  return expDate >= new Date(now.getFullYear(), now.getMonth(), 1);
+}
+ 
+function validate() {
+  clearErrors();
+ 
+  if (currentTab === 'upi') {
+    const upiIdEntered = document.getElementById('upiId').value.trim();
+ 
+    // user typed a UPI ID but didn't verify it
+    if (upiIdEntered && !upiVerified) {
+      showError('upiErr', 'Please verify your UPI ID before paying.');
+      return false;
+    }
+    // user neither selected an app NOR entered+verified a UPI ID
+    if (!selectedUPI) {
+      showError('upiErr', 'Please select a UPI app or enter and verify your UPI ID.');
+      return false;
+    }
+  }
+ 
+  if (currentTab === 'card') {
+    if (document.getElementById('cardNum').value.replace(/\s/g, '').length < 16) {
+      showError('cardErr', 'Enter a valid 16-digit card number.'); return false;
+    }
+    if (!document.getElementById('cardName').value.trim()) {
+      showError('cardErr', 'Enter the card holder name.'); return false;
+    }
+    if (!isExpiryValid(document.getElementById('cardExp').value)) {
+      showError('cardErr', 'Enter a valid expiry date (MM/YY).'); return false;
+    }
+    if (document.getElementById('cardCvv').value.length < 3) {
+      showError('cardErr', 'Enter a valid 3-digit CVV.'); return false;
+    }
+  }
+ 
+  if (currentTab === 'netbanking') {
+    if (!selectedBankNm) {
+      showError('nbErr', 'Please select your bank to continue.'); return false;
+    }
+  }
+ 
+  return true;
+}
+ 
+function processPayment() {
+  if (!validate()) return;
+ 
+  // FIX: disable button to prevent double-clicks
+  const btn = document.getElementById('payNowBtn');
+  btn.disabled = true;
+ 
+  const overlay = document.getElementById('processingOverlay');
+  overlay.classList.add('show');
+  const steps = [
+    { text: 'Connecting to payment gateway...', delay: 0 },
+    { text: 'Verifying payment details...',     delay: 1200 },
+    { text: 'Processing transaction...',         delay: 2400 },
+    { text: 'Confirming payment...',             delay: 3400 },
+  ];
+  const stepsEl = document.getElementById('procSteps');
+  stepsEl.innerHTML = '';
+  steps.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'proc-step'; div.id = 'pstep' + i;
+    div.innerHTML = `<span>○</span> ${s.text}`; stepsEl.appendChild(div);
+    setTimeout(() => {
+      document.querySelectorAll('.proc-step').forEach(e => e.classList.remove('active'));
+      div.classList.add('active'); div.innerHTML = `<span>●</span> ${s.text}`;
+      document.getElementById('procSub').textContent = s.text;
+    }, s.delay);
+    setTimeout(() => {
+      div.classList.remove('active'); div.classList.add('done'); div.innerHTML = `<span>✓</span> ${s.text}`;
+    }, s.delay + 900);
+  });
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    btn.disabled = false;
+    showPaySuccess();
+  }, 4600);
+}
+ 
+function showPaySuccess() {
+  const txnId  = 'TXN' + Date.now().toString().slice(-10);
+  const price  = localStorage.getItem('servicePrice') || '—';
+  const method = currentTab === 'upi'        ? selectedUPI
+               : currentTab === 'card'       ? 'Credit/Debit Card'
+               : currentTab === 'netbanking' ? selectedBankNm + ' Net Banking'
+               : 'Cash After Service';
+  document.getElementById('txnId').textContent      = txnId;
+  document.getElementById('txnAmt').textContent     = price;
+  document.getElementById('txnMethod').textContent  = method;
+  document.getElementById('paySuccessMsg').textContent = price + ' paid via ' + method + '. Booking confirmed!';
+  localStorage.setItem('paymentDone',   'true');
+  localStorage.setItem('paymentMethod', method);
+  localStorage.setItem('paymentTxnId',  txnId);
+  document.getElementById('paySuccessOverlay').classList.add('show');
+}
+</script>
+ 
+</body>
+</html>
+

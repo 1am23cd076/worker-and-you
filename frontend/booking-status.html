@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Track Booking — Local Service Help</title>
+<link rel="stylesheet" href="booking-status.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+<button class="back-btn" onclick="history.back()">&#8592; Back</button>
+ 
+<div class="page">
+ 
+  <div class="page-header">
+    <span class="page-tag">&#128205; Live Tracking</span>
+    <h1>Track Your Booking</h1>
+    <p>Stay updated on your service request in real time.</p>
+    <div class="ref-row">Booking Ref: <strong id="dispRef">LSH-000000</strong></div>
+  </div>
+ 
+  <div class="svc-strip">
+    <div class="svc-strip-img"><img id="stripImg" src="" alt="service"/></div>
+    <div class="svc-strip-info">
+      <div class="svc-name" id="stripName">Service</div>
+      <div class="svc-meta">
+        <span>&#128197; <span id="stripDate">—</span></span>
+        <span>&#128336; <span id="stripTime">—</span></span>
+        <span>&#128205; <span id="stripAddr">—</span></span>
+      </div>
+    </div>
+    <div class="svc-price-box">
+      <div class="sp-label">Estimated Cost</div>
+      <div class="sp-val" id="stripPrice">—</div>
+      <div class="sp-note">Pay after service</div>
+    </div>
+  </div>
+ 
+  <div class="tracker-card">
+    <div class="tracker-head">
+      <h3>&#128204; Booking Status</h3>
+      <div class="live-dot"><span></span> Live</div>
+    </div>
+    <div class="status-steps" id="statusSteps"></div>
+  </div>
+ 
+  <div class="pro-card">
+    <div class="pro-card-head">&#128100; Your Assigned Professional</div>
+    <div class="pro-info">
+      <div class="pro-avatar" id="proAvatar">R</div>
+      <div class="pro-details">
+        <div class="pro-name" id="proName">Rajesh Kumar</div>
+        <div class="pro-skill" id="proSkill">Certified Electrician</div>
+        <div class="pro-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>4.8</span> &nbsp;&#183;&nbsp; <span id="proJobs">120+ jobs</span></div>
+      </div>
+      <button class="call-pro-btn" onclick="window.location.href='tel:+919876543210'">&#128222; Call Pro</button>
+    </div>
+    <div class="pro-eta">
+      <span class="eta-icon">&#128336;</span>
+      <span>Estimated arrival: <strong>Today, between your selected time slot</strong></span>
+    </div>
+  </div>
+ 
+  <div class="expect-card">
+    <h3>&#9989; What to Expect</h3>
+    <div class="expect-list">
+      <div class="expect-item">
+        <div class="ei-icon" style="background:#fff7ed;color:#f97316;">&#128222;</div>
+        <div class="ei-text"><strong>You'll receive a call</strong><span>The professional will call you before arriving to confirm the visit.</span></div>
+      </div>
+      <div class="expect-item">
+        <div class="ei-icon" style="background:#eff6ff;color:#2563eb;">&#128203;</div>
+        <div class="ei-text"><strong>Keep your ID ready</strong><span>Have a photo ID handy — our pros verify before starting work.</span></div>
+      </div>
+      <div class="expect-item">
+        <div class="ei-icon" style="background:#f0fdf4;color:#16a34a;">&#128176;</div>
+        <div class="ei-text"><strong>Pay only after the job</strong><span>No advance payment. Pay cash or UPI only after the work is done.</span></div>
+      </div>
+      <div class="expect-item">
+        <div class="ei-icon" style="background:#fdf4ff;color:#9333ea;">&#11088;</div>
+        <div class="ei-text"><strong>Rate your experience</strong><span>After the service, leave a review to help the community.</span></div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="action-row">
+    <button class="btn-cancel" onclick="cancelBooking()">&#10060; Cancel Booking</button>
+    <button class="btn-support" onclick="window.location.href='contact.html'">&#128172; Contact Support</button>
+    <button class="btn-rate" onclick="window.location.href='review.html'">&#11088; Rate Service</button>
+    <button class="btn-home" onclick="window.location.href='index.html'">&#127968; Back to Home</button>
+  </div>
+ 
+  <div class="rate-section" id="rateSection" style="display:none">
+    <h3>&#11088; How was your experience?</h3>
+    <p>Your feedback helps other customers and our professionals.</p>
+    <div class="rate-stars" id="rateStars">
+      <span onclick="setRate(1)">&#9733;</span>
+      <span onclick="setRate(2)">&#9733;</span>
+      <span onclick="setRate(3)">&#9733;</span>
+      <span onclick="setRate(4)">&#9733;</span>
+      <span onclick="setRate(5)">&#9733;</span>
+    </div>
+    <textarea id="rateMsg" placeholder="Write a quick review (optional)..." rows="3"></textarea>
+    <button class="btn-submit-rate" onclick="submitRate()">Submit Review &#8594;</button>
+  </div>
+ 
+</div>
+ 
+<div class="modal-bg" id="cancelBg" onclick="closeCancelModal()"></div>
+<div class="cancel-modal" id="cancelModal">
+  <h3>Cancel Booking?</h3>
+  <p>Are you sure you want to cancel? Cancellation is free before the professional arrives.</p>
+  <div class="cancel-btns">
+    <button onclick="closeCancelModal()">Keep Booking</button>
+    <button class="confirm-cancel" onclick="confirmCancel()">Yes, Cancel</button>
+  </div>
+</div>
+ 
+<div class="toast" id="toast">Done!</div>
+ 
+<script src="booking-status.js"></script>
+</body>
+</html>
+

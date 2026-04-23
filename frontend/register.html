@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+<link rel="stylesheet" href="register.style.css">
+</head>
+<body>
+ 
+<div class="overlay"></div>
+ 
+<a href="index.html" class="home-back">&#8592; Back to Home</a>
+ 
+<div class="register-container">
+ 
+  <div class="icon">&#9881;</div>
+  <h2>Create Account</h2>
+  <p class="subtitle">Join Local Service Help</p>
+ 
+  <!-- STEP BAR -->
+  <div class="steps">
+    <div class="step active">1</div>
+    <div class="line"></div>
+    <div class="step">2</div>
+    <div class="line"></div>
+    <div class="step">3</div>
+  </div>
+ 
+  <form id="registerForm">
+ 
+    <!-- STEP 1: PERSONAL INFO -->
+    <div class="page active">
+      <h3>&#128100; Personal Info</h3>
+ 
+      <input type="text" id="name" placeholder="Full Name *"/>
+      <input type="text" id="username" placeholder="Username * (e.g. john123)"/>
+ 
+      <button type="button" onclick="nextStep()">Continue &#8594;</button>
+ 
+      <p class="login-text">Already have an account? <a href="login.html">Sign In</a></p>
+    </div>
+ 
+    <!-- STEP 2: CONTACT -->
+    <div class="page">
+      <h3>&#128222; Contact Details</h3>
+ 
+      <input type="email" id="email" placeholder="Email Address *"/>
+      <input type="tel"   id="phone" placeholder="Phone Number *"/>
+ 
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">&#8592; Back</button>
+        <button type="button" onclick="nextStep()">Continue &#8594;</button>
+      </div>
+ 
+      <p class="login-text">Already have an account? <a href="login.html">Sign In</a></p>
+    </div>
+ 
+    <!-- STEP 3: PASSWORD -->
+    <div class="page">
+      <h3>&#128274; Set Password</h3>
+ 
+      <div class="pass-wrap">
+        <input type="password" id="pass" placeholder="Password *" oninput="checkStrength()"/>
+        <span class="eye-btn" onclick="togglePass('pass', this)">&#128065;</span>
+      </div>
+ 
+      <!-- PASSWORD CONDITIONS -->
+      <div class="pass-rules">
+        <div class="rule" id="rule-len">&#10006; Minimum 8 characters</div>
+        <div class="rule" id="rule-upper">&#10006; At least 1 uppercase letter (A-Z)</div>
+        <div class="rule" id="rule-num">&#10006; At least 1 number (0-9)</div>
+        <div class="rule" id="rule-special">&#10006; At least 1 special character (!@#$%)</div>
+      </div>
+ 
+      <!-- STRENGTH BAR -->
+      <div class="strength-wrap">
+        <div class="strength-bar">
+          <div class="strength-fill" id="strengthFill"></div>
+        </div>
+        <span class="strength-label" id="strengthLabel">Weak</span>
+      </div>
+ 
+      <div class="pass-wrap">
+        <input type="password" id="confirm" placeholder="Confirm Password *"/>
+        <span class="eye-btn" onclick="togglePass('confirm', this)">&#128065;</span>
+      </div>
+      <div class="match-msg" id="matchMsg"></div>
+ 
+      <div class="btn-group">
+        <button type="button" onclick="prevStep()">&#8592; Back</button>
+        <button type="submit">&#9989; Create Account</button>
+      </div>
+ 
+      <p class="login-text">Already have an account? <a href="login.html">Sign In</a></p>
+    </div>
+ 
+  </form>
+ 
+</div>
+ 
+<!-- SUCCESS POPUP -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">&#127881;</div>
+    <h2>Account Created!</h2>
+    <p>Welcome to Local Service Help! Your account has been created successfully.</p>
+    <button onclick="window.location.href='login.html'">&#128274; Go to Login</button>
+  </div>
+</div>
+ 
+<script src="register.js"></script>
+</body>
+</html>
+

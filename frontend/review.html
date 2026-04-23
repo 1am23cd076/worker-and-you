@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rate & Review — Local Service Help</title>
+<link rel="stylesheet" href="review.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+<button class="back-btn" onclick="window.location.href='index.html'">&#127968; go home</button>
+
+<div class="page">
+ 
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="header-icon">&#11088;</div>
+    <h1>How was your service?</h1>
+    <p>Your honest feedback helps us improve and helps others make better decisions.</p>
+  </div>
+ 
+  <!-- SERVICE SUMMARY -->
+  <div class="svc-done-card">
+    <div class="done-check">&#10003;</div>
+    <div class="svc-done-info">
+      <div class="svc-done-name" id="doneService">Service</div>
+      <div class="svc-done-meta">
+        <span>&#128197; <span id="doneDateDisplay">—</span></span>
+        <span>&#9989; Completed</span>
+      </div>
+    </div>
+    <div class="svc-done-price" id="donePriceDisplay">—</div>
+  </div>
+ 
+  <!-- PRO CARD -->
+  <div class="pro-review-card">
+    <div class="prc-label">You were served by</div>
+    <div class="prc-info">
+      <div class="prc-avatar" id="prcAvatar">R</div>
+      <div class="prc-details">
+        <div class="prc-name" id="prcName">Rajesh Kumar</div>
+        <div class="prc-skill" id="prcSkill">Certified Electrician</div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- STAR RATING -->
+  <div class="rating-card">
+    <h3>Rate the service</h3>
+    <p class="rating-sub" id="ratingLabel">Tap a star to rate</p>
+    <div class="stars-wrap" id="starsWrap">
+      <span onclick="setRating(1)" data-val="1">&#9733;</span>
+      <span onclick="setRating(2)" data-val="2">&#9733;</span>
+      <span onclick="setRating(3)" data-val="3">&#9733;</span>
+      <span onclick="setRating(4)" data-val="4">&#9733;</span>
+      <span onclick="setRating(5)" data-val="5">&#9733;</span>
+    </div>
+    <div class="quick-tags" id="quickTags" style="display:none"></div>
+  </div>
+ 
+  <!-- WRITTEN REVIEW -->
+  <div class="review-card">
+    <h3>Write a review <span class="optional">(optional)</span></h3>
+    <textarea id="reviewText" placeholder="Tell us what went well, or what could be improved..." rows="4"></textarea>
+    <div class="char-count" id="charCount">0 / 300</div>
+  </div>
+ 
+  <!-- TIPS -->
+  <div class="tip-card">
+    <h3>&#128176; Leave a tip for the professional</h3>
+    <p>A small tip goes directly to your service professional as a thank-you.</p>
+    <div class="tip-options">
+      <button class="tip-btn" onclick="selectTip(this, 0)">No tip</button>
+      <button class="tip-btn" onclick="selectTip(this, 20)">&#8377;20</button>
+      <button class="tip-btn" onclick="selectTip(this, 50)">&#8377;50</button>
+      <button class="tip-btn active" onclick="selectTip(this, 100)">&#8377;100</button>
+      <button class="tip-btn" onclick="selectTip(this, 'custom')">Custom</button>
+    </div>
+    <input type="number" class="custom-tip" id="customTip" placeholder="Enter custom amount" style="display:none"/>
+  </div>
+ 
+  <!-- SUBMIT -->
+  <button class="submit-btn" onclick="submitReview()">Submit Review &#8594;</button>
+ 
+  <!-- SKIP -->
+  <button class="skip-btn" onclick="window.location.href='index.html'">Skip for now</button>
+ 
+</div>
+ 
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay" style="display:none">
+  <div class="success-box">
+    <div class="success-anim">
+      <svg viewBox="0 0 52 52" width="80" height="80">
+        <circle fill="none" stroke="#22c55e" stroke-width="3" cx="26" cy="26" r="24"
+          stroke-dasharray="160" stroke-dashoffset="160"
+          style="animation:drawR .6s ease forwards .1s;"/>
+        <path fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+          d="M14 27 l8 8 l16-16"
+          stroke-dasharray="50" stroke-dashoffset="50"
+          style="animation:drawT .4s ease forwards .7s;"/>
+      </svg>
+    </div>
+    <h2>Thank You!</h2>
+    <p>Your review has been submitted. It helps the whole community!</p>
+    <div class="success-chips">
+      <span>&#11088; Review saved</span>
+      <span>&#128176; Tip sent</span>
+      <span>&#127968; See you soon!</span>
+    </div>
+    <button onclick="window.location.href='index.html'" class="go-home-btn">Back to Home &#8594;</button>
+  </div>
+</div>
+ 
+<script src="review.js"></script>
+</body>
+</html>
+

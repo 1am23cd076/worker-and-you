@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Local Service Help</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+ 
+<div class="overlay"></div>
+ 
+<button class="back-btn" onclick="goBack()">&#8592; Back</button>
+ 
+<div class="login-container">
+ 
+  <h1>Welcome Back &#128075;</h1>
+  <p>Sign in to Local Service Help</p>
+ 
+  <div class="login-box">
+ 
+    <!-- SOCIAL LOGIN -->
+    <div class="social-login">
+      <button class="google" onclick="socialLogin('Google')">&#127757; Google</button>
+      <button class="apple" onclick="socialLogin('Apple')">&#63743; Apple</button>
+    </div>
+ 
+    <div class="divider">— OR —</div>
+ 
+    <form id="loginForm">
+ 
+      <!-- EMAIL -->
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Email Address"/>
+        <small id="emailError"></small>
+      </div>
+ 
+      <!-- PASSWORD -->
+      <div class="input-group pass-wrap">
+        <input type="password" id="password" placeholder="Password"/>
+        <span class="eye-btn" onclick="togglePass()">&#128065;</span>
+        <small id="passwordError"></small>
+      </div>
+ 
+      <!-- FORGOT PASSWORD -->
+      <p class="forgot-link"><a href="#">Forgot password?</a></p>
+ 
+      <button type="submit" class="login-btn">Sign In &#8594;</button>
+ 
+    </form>
+ 
+    <p class="register">
+      Don't have an account? <a href="register.html">Create one</a>
+    </p>
+ 
+  </div>
+</div>
+ 
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+ 
+<script src="login.js"></script>
+</body>
+</html>

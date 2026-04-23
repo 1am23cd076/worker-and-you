@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Service Details</title>
+<link rel="stylesheet" href="details.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+<!-- HERO -->
+<div class="hero">
+  <img id="heroImg" src="" alt="Service"/>
+  <div class="hero-overlay"></div>
+  <div class="hero-top-bar">
+    <button class="back-btn" onclick="goBack()">&#8592; Back</button>
+    <div class="hero-actions">
+      <button class="icon-btn" title="Save">&#9825;</button>
+      <button class="icon-btn" title="Share">&#8679;</button>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badges">
+      <span class="badge-cat" id="heroBadge">Category</span>
+      <span class="badge-new">&#10024; New on Local Connect</span>
+    </div>
+    <h1 class="hero-title" id="heroTitle">Service Name</h1>
+    <p class="hero-sub" id="heroSub">Professional service at your doorstep.</p>
+    <div class="hero-meta">
+      <span id="heroRating">&#9733; Be the first to review</span>
+      <span>&#128336; Same-day available</span>
+    </div>
+  </div>
+  <div class="price-card">
+    <div class="price-label">STARTING FROM</div>
+    <div class="price-val" id="heroPrice">&#8377;499</div>
+    <button class="book-hero-btn" onclick="openBooking()">&#128197; Book Now</button>
+    <div class="free-cancel">Free cancellation</div>
+  </div>
+</div>
+ 
+<!-- INFO PILLS BAR -->
+<div class="info-bar">
+  <div class="info-pill pill-blue">
+    <span class="pill-icon">&#9200;</span>
+    <div><div class="pill-val" id="pillDuration">1-2 hrs</div><div class="pill-lbl">Est. Duration</div></div>
+  </div>
+  <div class="info-pill pill-green">
+    <span class="pill-icon">&#128736;</span>
+    <div><div class="pill-val">At Home</div><div class="pill-lbl">Service Location</div></div>
+  </div>
+  <div class="info-pill pill-orange">
+    <span class="pill-icon">&#128222;</span>
+    <div><div class="pill-val">On Booking</div><div class="pill-lbl">Pro Assigned</div></div>
+  </div>
+  <div class="info-pill pill-purple">
+    <span class="pill-icon">&#9989;</span>
+    <div><div class="pill-val">Verified</div><div class="pill-lbl">Professionals</div></div>
+  </div>
+</div>
+ 
+<!-- MAIN BODY -->
+<div class="body-wrap">
+ 
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="section-tag">About</div>
+    <h2>About This Service</h2>
+    <p id="aboutText" class="about-text"></p>
+    <div class="trust-row">
+      <div class="trust-chip">&#128737; Background Checked</div>
+      <div class="trust-chip">&#128203; ID Verified</div>
+      <div class="trust-chip">&#128176; Pay After Service</div>
+    </div>
+  </section>
+ 
+  <!-- HOW IT WORKS -->
+  <section class="section section-colored section-blue-soft">
+    <div class="section-tag">Process</div>
+    <h2 class="center">How It Works</h2>
+    <div class="steps-list" id="stepsList"></div>
+  </section>
+ 
+  <!-- INCLUDED / NOT INCLUDED -->
+  <section class="section">
+    <div class="section-tag">Details</div>
+    <h2>Service Details</h2>
+    <div class="two-col-section">
+      <div>
+        <div class="col-head col-green">&#10003; What's Included</div>
+        <ul class="check-list" id="includeList"></ul>
+      </div>
+      <div>
+        <div class="col-head col-red">&#10005; What's Not Included</div>
+        <ul class="cross-list" id="excludeList"></ul>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- PRICING -->
+  <section class="section section-colored section-peach-soft">
+    <div class="section-tag">Pricing</div>
+    <h2 class="center">Choose Your Plan</h2>
+    <p class="center-sub">Transparent pricing. No hidden fees.</p>
+    <div class="plans-grid" id="plansGrid"></div>
+  </section>
+ 
+  <!-- REVIEWS -->
+  <section class="section">
+    <div class="section-tag">Reviews</div>
+    <h2>Customer Reviews</h2>
+    <div class="reviews-empty" id="reviewsEmpty">
+      <div class="empty-icon">&#127775;</div>
+      <h3>No reviews yet — be the first!</h3>
+      <p>This service is new on Local Connect. Book it and share your experience to help others.</p>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid" style="display:none"></div>
+    <div class="write-review-box">
+      <h3>&#128172; Write a Review</h3>
+      <p class="wr-sub">Tried this service? Help the community by leaving your feedback.</p>
+      <div class="wr-row">
+        <input type="text" id="rvName" placeholder="Your name"/>
+        <div class="star-picker" id="starPicker">
+          <span onclick="setRating(1)">&#9733;</span>
+          <span onclick="setRating(2)">&#9733;</span>
+          <span onclick="setRating(3)">&#9733;</span>
+          <span onclick="setRating(4)">&#9733;</span>
+          <span onclick="setRating(5)">&#9733;</span>
+        </div>
+      </div>
+      <textarea id="rvText" placeholder="Share your experience with this service..." rows="3"></textarea>
+      <button class="submit-review-btn" onclick="submitReview()">Submit Review</button>
+    </div>
+  </section>
+ 
+  <!-- FAQ -->
+  <section class="section section-colored section-mint-soft">
+    <div class="section-tag">FAQ</div>
+    <h2 class="center">Got Questions?</h2>
+    <p class="center-sub" id="faqSub">Common questions about this service.</p>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+ 
+  <!-- CTA -->
+  <div class="cta-footer">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Ready to book?</h2>
+        <p id="ctaSub">Get a verified professional at your doorstep.</p>
+      </div>
+      <div class="cta-btns">
+        <button class="cta-call" onclick="callNow()">&#128222; Call Now</button>
+        <button class="cta-whatsapp" onclick="whatsappNow()">&#128172; WhatsApp</button>
+        <button class="cta-book" onclick="openBooking()" id="ctaBookBtn">Book Now</button>
+      </div>
+    </div>
+  </div>
+ 
+</div><!-- end body-wrap -->
+ 
+<!-- BOOKING MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeBooking()"></div>
+<div class="modal" id="modal">
+  <div class="modal-header">
+    <div>
+      <h3 id="modalTitle">Book Service</h3>
+      <div class="modal-price" id="modalPrice"></div>
+    </div>
+    <button class="modal-x" onclick="closeBooking()">&#215;</button>
+  </div>
+  <div class="modal-plan-row" id="modalPlanRow"></div>
+  <div class="modal-fields">
+    <div class="field-row">
+      <div class="field"><label>Your Name</label><input type="text" id="bName" placeholder="Full name"/></div>
+      <div class="field"><label>Phone Number</label><input type="tel" id="bPhone" placeholder="10-digit mobile"/></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Date</label><input type="date" id="bDate"/></div>
+      <div class="field"><label>Time Slot</label>
+        <select id="bTime">
+          <option>Morning (8am - 12pm)</option>
+          <option>Afternoon (12pm - 4pm)</option>
+          <option>Evening (4pm - 8pm)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Address</label><textarea id="bAddr" rows="2" placeholder="Full service address"></textarea></div>
+    <button class="confirm-btn" onclick="confirmBooking()">Confirm Booking</button>
+  </div>
+</div>
+ 
+<!-- CALL POPUP MODAL -->
+<div class="call-overlay" id="callOverlay">
+  <div class="call-box">
+    <div class="call-icon">&#128222;</div>
+    <div class="call-label">Calling...</div>
+    <div class="call-number" id="callNumber">+91 99999 99999</div>
+    <div class="call-service" id="callService">Service Support</div>
+    <div class="call-wave">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <button class="call-end" onclick="endCall()">&#128308; End Call</button>
+  </div>
+</div>
+ 
+<div class="toast" id="toast">&#10003; Done!</div>
+ 
+<script src="details.js"></script>
+</body>
+</html>
+ 

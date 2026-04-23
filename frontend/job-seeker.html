@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Seeker Profile</title>
+<link rel="stylesheet" href="job.css">
+</head>
+<body>
+ 
+<a href="index.html" class="home-back">&#8592; Back</a>
+ 
+<div class="container">
+ 
+  <h2>Job Seeker Profile</h2>
+ 
+  <!-- STEP INDICATORS -->
+  <div class="steps">
+    <div class="step active">1</div>
+    <div class="line"></div>
+    <div class="step">2</div>
+    <div class="line"></div>
+    <div class="step">3</div>
+    <div class="line"></div>
+    <div class="step">4</div>
+  </div>
+ 
+  <form id="form">
+ 
+    <!-- STEP 1: PERSONAL INFO -->
+    <div class="page active">
+      <div class="step-title">&#128100; Personal Information</div>
+      <div class="photo-box">
+        <img id="preview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"/>
+        <label for="photo" class="upload-btn">&#128247; Upload Photo</label>
+        <input type="file" id="photo" accept="image/*"/>
+      </div>
+      <input type="text"  id="name"  placeholder="Full Name *" required/>
+      <input type="email" id="email" placeholder="Email Address *" required/>
+      <input type="tel"   id="phone" placeholder="Phone Number *" required/>
+      <input type="text"  id="area"  placeholder="City / Area *"/>
+      <select id="qualification">
+        <option value="">-- Highest Qualification *--</option>
+        <option>10th Pass (SSLC)</option>
+        <option>12th Pass (HSC / PUC)</option>
+        <option>ITI Certificate</option>
+        <option>Diploma</option>
+        <option>Bachelor's Degree (B.E / B.Tech / B.Sc / BA / B.Com)</option>
+        <option>Master's Degree (M.E / M.Tech / M.Sc / MA)</option>
+        <option>Other</option>
+      </select>
+      <button type="button" onclick="nextStep()">Continue &#8594;</button>
+    </div>
+ 
+    <!-- STEP 2: DOMAIN + SKILLS -->
+    <div class="page">
+      <div class="step-title">&#128295; Domain &amp; Skills</div>
+      <div class="field-label">Select Your Work Domain *</div>
+      <div class="domain-grid" id="domainGrid">
+        <div class="domain-card" onclick="selectDomain(this)" data-val="Electrical Work"><span>&#9889;</span><p>Electrical</p></div>
+        <div class="domain-card" onclick="selectDomain(this)" data-val="Plumbing"><span>&#128292;</span><p>Plumbing</p></div>
+        <div class="domain-card" onclick="selectDomain(this)" data-val="Cleaning Services"><span>&#129529;</span><p>Cleaning</p></div>
+        <div class="domain-card" onclick="selectDomain(this)" data-val="Vehicle Repair"><span>&#128663;</span><p>Vehicle</p></div>
+        <div class="domain-card" onclick="selectDomain(this)" data-val="Gardening"><span>&#127807;</span><p>Gardening</p></div>
+        <div class="domain-card" onclick="selectDomain(this)" data-val="Carpentry"><span>&#128296;</span><p>Carpentry</p></div>
+        <div class="domain-card" onclick="selectDomain(this)" data-val="Painting"><span>&#127912;</span><p>Painting</p></div>
+        <div class="domain-card" onclick="selectDomain(this)" data-val="Events"><span>&#127881;</span><p>Events</p></div>
+      </div>
+      <div class="field-label" style="margin-top:14px;">Select Your Skills *</div>
+      <div class="skills" id="skillsContainer">
+        <span class="skill">Electrician</span>
+        <span class="skill">Plumber</span>
+        <span class="skill">Carpenter</span>
+        <span class="skill">Painter</span>
+        <span class="skill">AC Repair</span>
+        <span class="skill">Cleaning</span>
+        <span class="skill">Gardening</span>
+        <span class="skill">Mechanic</span>
+        <span class="skill">Welding</span>
+        <span class="skill">Masonry</span>
+        <span class="skill">Tiling</span>
+        <span class="skill">Roofing</span>
+        <span class="skill">Pest Control</span>
+        <span class="skill">Photography</span>
+        <span class="skill">Catering</span>
+        <span class="skill">DJ / Music</span>
+      </div>
+      <input type="number" id="experience" placeholder="Years of Experience *" min="0" max="50"/>
+      <input type="text" id="education" placeholder="College / Institute Name (optional)"/>
+      <textarea id="bio" placeholder="Write a short bio about yourself and your work..." rows="3"></textarea>
+      <div class="buttons">
+        <button type="button" onclick="prevStep()">&#8592; Back</button>
+        <button type="button" onclick="nextStep()">Continue &#8594;</button>
+      </div>
+    </div>
+ 
+    <!-- STEP 3: RESUME UPLOAD -->
+    <div class="page">
+      <div class="step-title">&#128196; Resume Upload</div>
+      <label class="resume-upload" for="resume">
+        <div class="upload-box" id="uploadBox">
+          <div class="upload-icon">&#128196;</div>
+          <p id="uploadText">Click to upload your resume</p>
+          <small>PDF, DOC, DOCX — max 5MB</small>
+        </div>
+        <input type="file" id="resume" accept=".pdf,.doc,.docx"/>
+      </label>
+      <select id="availability">
+        <option value="">-- Availability --</option>
+        <option>Full Time (All days)</option>
+        <option>Part Time (Weekdays only)</option>
+        <option>Part Time (Weekends only)</option>
+        <option>Flexible / On-demand</option>
+      </select>
+      <input type="text" id="expectedPay" placeholder="Expected Pay (e.g. ₹500/day or ₹15000/month)"/>
+      <div class="buttons">
+        <button type="button" onclick="prevStep()">&#8592; Back</button>
+        <button type="button" onclick="nextStep()">Continue &#8594;</button>
+      </div>
+    </div>
+ 
+    <!-- STEP 4: PROFILE SUMMARY + SUBMIT -->
+    <div class="page">
+      <div class="step-title">&#9989; Review &amp; Submit</div>
+      <div class="profile-summary">
+        <h4>&#128203; Profile Summary</h4>
+        <div class="summary-row"><span>Name</span><span id="s_name"></span></div>
+        <div class="summary-row"><span>Email</span><span id="s_email"></span></div>
+        <div class="summary-row"><span>Phone</span><span id="s_phone"></span></div>
+        <div class="summary-row"><span>Location</span><span id="s_area"></span></div>
+        <div class="summary-row"><span>Qualification</span><span id="s_qual"></span></div>
+        <div class="summary-row"><span>Domain</span><span id="s_domain"></span></div>
+        <div class="summary-row"><span>Skills</span><span id="s_skills"></span></div>
+        <div class="summary-row"><span>Experience</span><span id="s_exp"></span></div>
+        <div class="summary-row"><span>Availability</span><span id="s_avail"></span></div>
+        <div class="summary-row"><span>Expected Pay</span><span id="s_pay"></span></div>
+        <div class="summary-row"><span>Resume</span><span id="s_resume"></span></div>
+      </div>
+      <div class="buttons">
+        <button type="button" onclick="prevStep()">&#8592; Back</button>
+        <button type="submit">&#9989; Submit Profile</button>
+      </div>
+    </div>
+ 
+  </form>
+</div>
+ 
+<!-- SUCCESS BOX -->
+<div class="success" id="successBox">
+  <div class="success-icon">&#127881;</div>
+  <h2>Profile Submitted!</h2>
+  <p>Your job seeker profile has been successfully submitted. We'll review it and get back to you soon.</p>
+  <div class="success-ref">Ref: <strong id="successRef">LSH-JS-000000</strong></div>
+  <button onclick="showJobs()">&#128203; Browse Job Listings &#8594;</button>
+</div>
+ 
+<!-- JOB LISTINGS SECTION -->
+<div class="jobs-section" id="jobsSection" style="display:none;">
+  <div class="jobs-header">
+    <h2>&#128203; Available Jobs Near You</h2>
+    <p>Apply for jobs matching your skills in Bangalore</p>
+  </div>
+ 
+  <!-- FILTER -->
+  <div class="jobs-filter">
+    <select id="jobCatFilter" onchange="filterJobs()">
+      <option value="all">All Categories</option>
+      <option value="Electrical">Electrical</option>
+      <option value="Plumbing">Plumbing</option>
+      <option value="Cleaning">Cleaning</option>
+      <option value="Vehicle">Vehicle</option>
+      <option value="Gardening">Gardening</option>
+      <option value="Carpentry">Carpentry</option>
+      <option value="Painting">Painting</option>
+      <option value="Events">Events</option>
+    </select>
+    <select id="jobAreaFilter" onchange="filterJobs()">
+      <option value="all">All Areas</option>
+      <option value="Koramangala">Koramangala</option>
+      <option value="Indiranagar">Indiranagar</option>
+      <option value="HSR Layout">HSR Layout</option>
+      <option value="Whitefield">Whitefield</option>
+      <option value="Jayanagar">Jayanagar</option>
+      <option value="BTM Layout">BTM Layout</option>
+      <option value="Marathahalli">Marathahalli</option>
+    </select>
+  </div>
+ 
+  <!-- JOB CARDS -->
+  <div class="jobs-grid" id="jobsGrid"></div>
+ 
+  <button class="back-home-btn" onclick="goHome()">&#127968; Back to Home</button>
+</div>
+ 
+<!-- APPLY MODAL -->
+<div class="apply-overlay" id="applyOverlay">
+  <div class="apply-box">
+    <div class="apply-header">
+      <h3 id="applyJobTitle">Apply for Job</h3>
+      <button onclick="closeApply()">&#215;</button>
+    </div>
+    <input type="text" id="applyName" placeholder="Your Name *"/>
+    <input type="tel" id="applyPhone" placeholder="Your Phone *"/>
+    <input type="number" id="applyExp" placeholder="Years of Experience *"/>
+    <textarea id="applyMsg" placeholder="Why are you a good fit for this job?" rows="3"></textarea>
+    <button class="apply-submit-btn" onclick="submitApply()">&#9989; Submit Application</button>
+  </div>
+</div>
+ 
+<script src="job.js"></script>
+</body>
+</html>
+

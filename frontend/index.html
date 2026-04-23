@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Service Help</title>
+  <link rel="stylesheet" href="home-style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar" id="navbar">
+    <div class="nav-left">
+      <h2 class="logo">Local Service Help</h2>
+    </div>
+    <div class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="job-seeker.html">Job Seeker</a>
+      <a href="admin.html" class="nav-admin">Admin</a>
+      <a href="login.html">login</a>
+      <a href="contact.html">contact</a>
+
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <video autoplay loop muted playsinline class="bg-video">
+      <source src="https://cdn.coverr.co/videos/coverr-a-man-working-on-his-laptop-2815/1080p.mp4" type="video/mp4">
+    </video>
+
+    <div class="content">
+      <h1>Local Service Help<br /><span>At Your Doorstep.</span></h1>
+      <p class="hero-sub">Book verified electricians, plumbers, cleaners & more — same day.</p>
+
+      <!-- Hero action buttons -->
+      <div class="hero-btns">
+        <a href="services.html" class="hero-btn-primary">Explore Services</a>
+        <a href="services.html" class="hero-btn-secondary">Book Now &rarr;</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">SCROLL DOWN</div>
+  </section>
+
+  <!-- RATINGS -->
+  <section class="ratings">
+    <div class="rating-box">
+      <h2>1000+</h2>
+      <p>Happy Customers</p>
+    </div>
+    <div class="rating-box">
+      <h2>24/7</h2>
+      <p>Customer Support</p>
+    </div>
+    <div class="rating-box">
+      <h2>4.7 ⭐</h2>
+      <p>Average Rating</p>
+    </div>
+    <div class="rating-box">
+      <h2>30+</h2>
+      <p>Service Categories</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <h2>Our Services</h2>
+    <p class="sec-sub">Professional help for every corner of your home.</p>
+
+    <div class="service-grid">
+
+      <div class="service-card electrician" onclick="saveAndGo('electrician','₹499','home')">
+        <div class="service-text">
+          <h3>⚡ Electrician</h3>
+          <p>Wiring, repairs &amp; installations</p>
+        </div>
+        <div class="price"><span>from</span>
+          <h4>₹499</h4>
+        </div>
+      </div>
+
+      <div class="service-card plumber" onclick="saveAndGo('plumber','₹399','plumber')">
+        <div class="service-text">
+          <h3>🔧 Plumber</h3>
+          <p>Pipes, drains &amp; water systems</p>
+        </div>
+        <div class="price"><span>from</span>
+          <h4>₹399</h4>
+        </div>
+      </div>
+
+      <div class="service-card cleaning" onclick="saveAndGo('home cleaning','₹799','cleaning')">
+        <div class="service-text">
+          <h3>🧹 Cleaning</h3>
+          <p>Deep home &amp; office cleaning</p>
+        </div>
+        <div class="price"><span>from</span>
+          <h4>₹799</h4>
+        </div>
+      </div>
+
+      <div class="service-card mechanic" onclick="saveAndGo('mechanic','₹699','vehicle')">
+        <div class="service-text">
+          <h3>🚗 Mechanic</h3>
+          <p>Vehicle repair &amp; diagnostics</p>
+        </div>
+        <div class="price"><span>from</span>
+          <h4>₹699</h4>
+        </div>
+      </div>
+
+      <div class="service-card ac" onclick="saveAndGo('ac repair','₹449','home')">
+        <div class="service-text">
+          <h3>❄️ AC Repair</h3>
+          <p>AC servicing &amp; gas refill</p>
+        </div>
+        <div class="price"><span>from</span>
+          <h4>₹449</h4>
+        </div>
+      </div>
+
+      <div class="service-card gardening" onclick="saveAndGo('gardener','₹349','outdoor')">
+        <div class="service-text">
+          <h3>🌿 Gardening</h3>
+          <p>Landscaping &amp; lawn care</p>
+        </div>
+        <div class="price"><span>from</span>
+          <h4>₹349</h4>
+        </div>
+      </div>
+
+      <div class="service-card painter" onclick="saveAndGo('wall painting','₹1499','painter')">
+        <div class="service-text">
+          <h3>🎨 Painter</h3>
+          <p>Wall painting &amp; home renovation</p>
+        </div>
+        <div class="price"><span>from</span>
+          <h4>₹1499</h4>
+        </div>
+      </div>
+
+      <div class="service-card carpenter" onclick="saveAndGo('door repair','₹399','carpenter')">
+        <div class="service-text">
+          <h3>🪚 Carpenter</h3>
+          <p>Furniture repair &amp; wood work</p>
+        </div>
+        <div class="price"><span>from</span>
+          <h4>₹399</h4>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- View all services button -->
+    <div class="services-more">
+      <a href="services.html">View All Services &rarr;</a>
+    </div>
+
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps-section">
+    <h2>How It Works</h2>
+
+    <div class="steps-grid">
+      <div class="step-box">
+        <div class="step-num">1</div>
+        <h3>Choose Service</h3>
+        <p>Browse and select the service you need from our wide range of categories.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">2</div>
+        <h3>Book a Pro</h3>
+        <p>Pick your preferred date and time. A verified professional is assigned to you.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">3</div>
+        <h3>Get It Done</h3>
+        <p>The professional arrives at your home. Pay only after the job is complete.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Book a Service?</h2>
+    <p>Join thousands of happy customers. Fast, reliable, and affordable.</p>
+
+    <div class="cta-chips">
+      <span>✅ Verified Pros</span>
+      <span>📅 Same-Day</span>
+      <span>💰 Pay After</span>
+      <span>🔄 Free Cancellation</span>
+    </div>
+
+    <a href="services.html" class="cta-btn">Get Started &rarr;</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Local Service Help. All rights reserved. &nbsp;|&nbsp; <a href="job-seeker.html">Join as a Pro</a>
+    </p>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Save service info and go to detail page
+    function saveAndGo(name, price, cat) {
+      const imgs = {
+        electrician: 'images/home-electrician.jpg',
+        plumber: 'images/home-plumber.jpg',
+        'home cleaning': 'images/home-cleaner.jpg',
+        mechanic: 'images/home-mechanic.jpg',
+        'ac repair': 'images/home-ac-repair.jpg',
+        'gardener': 'images/home-gardening.jpg',
+        'wall painting': 'images/home-wall-painting.jpg',
+        'door repair': 'images/home-carpenter.jpg'
+      };
+      localStorage.setItem('serviceName', name);
+      localStorage.setItem('servicePrice', price);
+      localStorage.setItem('serviceImg', imgs[name] || imgs.electrician);
+      localStorage.setItem('serviceCategory', cat);
+      window.location.href = 'details.html';
+    }
+  </script>
+
+</body>
+
+</html>

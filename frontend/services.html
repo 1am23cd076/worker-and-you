@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+ 
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:#fdf6ee;
+  min-height:100vh;
+  color:#2d2013;
+}
+ 
+/* ── WAVY TOP HEADER ── */
+.top-header{
+  background:#fff8f0;
+  padding:30px 36px 60px;
+  position:relative;
+  border-bottom:none;
+}
+.top-header::after{
+  content:"";
+  position:absolute;
+  bottom:-30px;left:0;right:0;height:60px;
+  background:#fdf6ee;
+  clip-path:ellipse(55% 100% at 50% 100%);
+}
+.nav-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.back-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:10px 20px;border-radius:50px;
+  background:#ffe8d6;border:none;
+  color:#c05621;font-size:13px;font-weight:800;
+  cursor:pointer;transition:.2s;
+  font-family:'Nunito',sans-serif;
+}
+.back-btn:hover{background:#fdd5b5;}
+.brand{
+  font-size:28px;font-weight:900;
+  color:#2d2013;letter-spacing:-1px;
+}
+.brand span{color:#e07a3a;}
+ 
+.search-box{
+  position:relative;
+  margin-top:24px;
+  max-width:440px;
+}
+.search-box input{
+  width:100%;padding:14px 20px 14px 50px;
+  border-radius:50px;
+  border:2px solid #f0dcc8;
+  background:#fff;
+  font-size:14px;font-family:'Nunito',sans-serif;
+  color:#2d2013;outline:none;
+  transition:.2s;
+}
+.search-box input:focus{border-color:#e07a3a;box-shadow:0 0 0 4px #e07a3a18;}
+.search-box input::placeholder{color:#bba898;}
+.search-icon{
+  position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  font-size:18px;color:#c8a98a;
+}
+ 
+/* ── CATEGORY SCROLL ── */
+.cat-scroll{
+  display:flex;gap:10px;
+  padding:44px 36px 20px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.cat-scroll::-webkit-scrollbar{display:none;}
+ 
+.cat-chip{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 20px;
+  border-radius:50px;
+  border:2px solid #f0dcc8;
+  background:#fff;
+  font-size:13px;font-weight:800;
+  color:#8a6a52;
+  cursor:pointer;white-space:nowrap;
+  transition:.2s;
+  font-family:'Nunito',sans-serif;
+}
+.cat-chip:hover{border-color:#e07a3a;color:#c05621;background:#fff8f4;}
+.cat-chip.active{
+  background:#e07a3a;
+  border-color:#e07a3a;
+  color:#fff;
+  box-shadow:0 4px 16px #e07a3a44;
+}
+.cat-chip .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:currentColor;opacity:.6;
+  flex-shrink:0;
+}
+.cat-chip.active .dot{opacity:1;}
+ 
+/* ── COUNT ── */
+.result-info{
+  padding:4px 36px 16px;
+  font-size:13px;font-weight:700;color:#bba898;
+  letter-spacing:.3px;
+}
+ 
+/* ── MASONRY-FEEL GRID ── */
+.grid{
+  padding:0 28px 60px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+ 
+/* ── CARD ── */
+.card{
+  background:#fff;
+  border-radius:24px;
+  overflow:hidden;
+  cursor:pointer;
+  border:2px solid #f5e8da;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s;
+  position:relative;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px #c8824a22;
+  border-color:#e8c4a0;
+}
+ 
+/* alternating taller cards */
+.card:nth-child(5n+1){grid-row:span 1;}
+.card:nth-child(5n+3) .card-img{height:200px;}
+ 
+.card-img{
+  height:160px;position:relative;overflow:hidden;
+}
+.card-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s ease;
+}
+.card:hover .card-img img{transform:scale(1.06);}
+ 
+/* soft overlay at bottom of image */
+.card-img::after{
+  content:"";position:absolute;
+  bottom:0;left:0;right:0;height:60px;
+  background:linear-gradient(transparent,rgba(255,248,240,.85));
+}
+ 
+/* floating icon blob */
+.icon-blob{
+  position:absolute;top:12px;left:12px;
+  width:38px;height:38px;border-radius:14px;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  box-shadow:0 2px 10px rgba(0,0,0,.1);
+  z-index:2;
+}
+ 
+.card-body{padding:14px 16px 18px;}
+ 
+.cat-tag{
+  font-size:10px;font-weight:900;letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--cc,#c8824a);
+  margin-bottom:5px;
+}
+.card-title{
+  font-size:15px;font-weight:900;
+  color:#2d2013;line-height:1.3;
+  margin-bottom:3px;
+}
+.card-desc{
+  font-size:12px;color:#bba898;
+  font-weight:600;line-height:1.4;
+  margin-bottom:12px;
+}
+ 
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.price{
+  font-size:17px;font-weight:900;
+  color:#e07a3a;
+}
+.book-pill{
+  padding:6px 14px;border-radius:50px;
+  background:#fdf0e6;
+  color:#c05621;font-size:11px;font-weight:800;
+  letter-spacing:.3px;
+  border:1.5px solid #f0d0b0;
+  transition:.2s;
+}
+.card:hover .book-pill{
+  background:#e07a3a;color:#fff;
+  border-color:#e07a3a;
+}
+ 
+/* ── CATEGORY COLORS (light tints for tag) ── */
+.card[data-category="home"]{--cc:#d97706;}
+.card[data-category="plumber"]{--cc:#2563eb;}
+.card[data-category="cleaning"]{--cc:#059669;}
+.card[data-category="vehicle"]{--cc:#7c3aed;}
+.card[data-category="outdoor"]{--cc:#16a34a;}
+.card[data-category="event"]{--cc:#db2777;}
+.card[data-category="carpenter"]{--cc:#b45309;}
+.card[data-category="painter"]{--cc:#7c3aed;}
+.card[data-category="teaching"]{--cc:#0284c7;}
+.card[data-category="health"]{--cc:#dc2626;}
+.card[data-category="beauty"]{--cc:#e11d48;}
+ 
+/* ── POPUP ── */
+#popOverlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(45,32,19,.55);
+  z-index:999;
+  align-items:flex-end;justify-content:center;
+  padding-bottom:0;
+}
+ 
+/* bottom sheet style */
+.pop-sheet{
+  background:#fff8f2;
+  border-radius:32px 32px 0 0;
+  width:100%;max-width:600px;
+  padding:0 0 40px;
+  animation:sheetUp .3s cubic-bezier(.22,1,.36,1);
+  position:relative;
+  max-height:92vh;overflow-y:auto;
+}
+@keyframes sheetUp{
+  from{transform:translateY(100%);}
+  to{transform:translateY(0);}
+}
+ 
+/* drag handle */
+.pop-handle{
+  width:44px;height:5px;border-radius:50px;
+  background:#e8d5c4;
+  margin:14px auto 0;
+}
+ 
+.pop-img{
+  width:100%;height:240px;object-fit:cover;
+  margin-top:16px;
+}
+ 
+.pop-body{padding:24px 28px 0;}
+ 
+.pop-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;}
+.pop-name{font-size:24px;font-weight:900;color:#2d2013;line-height:1.2;}
+.pop-price-tag{
+  background:#fff0e4;
+  border:2px solid #f5d5b5;
+  padding:8px 18px;border-radius:50px;
+  font-size:20px;font-weight:900;color:#e07a3a;
+  white-space:nowrap;flex-shrink:0;
+}
+ 
+.pop-cat-badge{
+  display:inline-block;
+  padding:4px 14px;border-radius:50px;
+  background:#fde8d5;color:#c05621;
+  font-size:11px;font-weight:900;letter-spacing:.5px;
+  text-transform:uppercase;margin-bottom:14px;
+}
+ 
+.pop-desc{
+  font-size:14px;color:#8a6a52;font-weight:600;
+  line-height:1.7;margin-bottom:20px;
+}
+ 
+.pop-perks{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-bottom:26px;
+}
+.perk{
+  background:#fff;border:1.5px solid #f0dcc8;
+  border-radius:16px;padding:12px 14px;
+  display:flex;align-items:center;gap:8px;
+}
+.perk-icon{font-size:18px;}
+.perk-text{font-size:12px;font-weight:800;color:#8a6a52;}
+ 
+.pop-actions{display:flex;gap:12px;}
+.btn-main{
+  flex:1;padding:15px;
+  border-radius:50px;border:none;
+  background:#e07a3a;color:#fff;
+  font-size:15px;font-weight:900;
+  cursor:pointer;transition:.2s;
+  font-family:'Nunito',sans-serif;
+  letter-spacing:.3px;
+}
+.btn-main:hover{background:#c05621;}
+.btn-sec{
+  padding:15px 24px;border-radius:50px;
+  border:2px solid #f0dcc8;background:#fff;
+  font-size:14px;font-weight:800;color:#bba898;
+  cursor:pointer;transition:.2s;
+  font-family:'Nunito',sans-serif;
+}
+.btn-sec:hover{border-color:#c8a98a;color:#8a6a52;}
+ 
+.pop-close-x{
+  position:absolute;top:16px;right:20px;
+  width:34px;height:34px;border-radius:50%;
+  background:#fff;border:1.5px solid #f0dcc8;
+  color:#bba898;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;
+}
+.pop-close-x:hover{background:#fde8d5;color:#c05621;}
+ 
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px;}
+  .top-header{padding:24px 20px 50px;}
+  .cat-scroll{padding:36px 16px 16px;}
+  .result-info{padding:4px 16px 12px;}
+  .pop-perks{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+ 
+<div class="top-header">
+  <div class="nav-row">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="brand">Home<span>Fix</span></div>
+  </div>
+  <div style="margin-top:20px;">
+    <div style="font-size:22px;font-weight:900;color:#2d2013;margin-bottom:4px;">What do you need today? 🌟</div>
+    <div style="font-size:14px;color:#bba898;font-weight:600;">Trusted experts, right at your doorstep</div>
+  </div>
+  <div class="search-box" style="margin-top:18px;">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Search any service..." onkeyup="searchService()">
+  </div>
+</div>
+ 
+<div class="cat-scroll">
+  <button class="cat-chip active" onclick="filterCat('all',this)"><span class="dot"></span>All</button>
+  <button class="cat-chip" onclick="filterCat('home',this)" style="--cc:#d97706"><span class="dot" style="background:#d97706"></span>Electrician</button>
+  <button class="cat-chip" onclick="filterCat('event',this)" style="--cc:#db2777"><span class="dot" style="background:#db2777"></span>Events</button>
+  <button class="cat-chip" onclick="filterCat('cleaning',this)" style="--cc:#059669"><span class="dot" style="background:#059669"></span>Cleaning</button>
+  <button class="cat-chip" onclick="filterCat('vehicle',this)" style="--cc:#7c3aed"><span class="dot" style="background:#7c3aed"></span>Vehicle</button>
+  <button class="cat-chip" onclick="filterCat('outdoor',this)" style="--cc:#16a34a"><span class="dot" style="background:#16a34a"></span>Gardening</button>
+  <button class="cat-chip" onclick="filterCat('plumber',this)" style="--cc:#2563eb"><span class="dot" style="background:#2563eb"></span>Plumber</button>
+  <button class="cat-chip" onclick="filterCat('carpenter',this)" style="--cc:#b45309"><span class="dot" style="background:#b45309"></span>Carpenter</button>
+  <button class="cat-chip" onclick="filterCat('painter',this)" style="--cc:#7c3aed"><span class="dot" style="background:#7c3aed"></span>Painter</button>
+  <button class="cat-chip" onclick="filterCat('teaching',this)" style="--cc:#0284c7"><span class="dot" style="background:#0284c7"></span>Teaching</button>
+  <button class="cat-chip" onclick="filterCat('health',this)" style="--cc:#dc2626"><span class="dot" style="background:#dc2626"></span>Health</button>
+  <button class="cat-chip" onclick="filterCat('beauty',this)" style="--cc:#e11d48"><span class="dot" style="background:#e11d48"></span>Beauty</button>
+</div>
+ 
+<div class="result-info" id="resultInfo">Showing all services</div>
+ 
+<div class="grid" id="cardGrid">
+ 
+<!-- ELECTRICIAN -->
+<div class="card" data-name="electrician" data-category="home" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">⚡</div><img src="/images/s1.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Electrician</div><div class="card-title">Electrician</div><div class="card-desc">General electrical work</div><div class="card-footer"><span class="price">₹499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="switch repair" data-category="home" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">💡</div><img src="/images/switch.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Electrician</div><div class="card-title">Switch Repair</div><div class="card-desc">Switch & socket fixing</div><div class="card-footer"><span class="price">₹199</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="fan installation" data-category="home" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🌀</div><img src="/images/fan.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Electrician</div><div class="card-title">Fan Installation</div><div class="card-desc">Ceiling fan fitting & repair</div><div class="card-footer"><span class="price">₹299</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="inverter" data-category="home" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🔋</div><img src="/images/inventor.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Electrician</div><div class="card-title">Inverter Setup</div><div class="card-desc">Power backup installation</div><div class="card-footer"><span class="price">₹999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="short circuit" data-category="home" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">⚠️</div><img src="/images/short-circuit.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Electrician</div><div class="card-title">Short Circuit Repair</div><div class="card-desc">Electrical fault fixing</div><div class="card-footer"><span class="price">₹399</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="ac repair" data-category="home" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">❄️</div><img src="/images/ac-repair.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Electrician</div><div class="card-title">AC Repair</div><div class="card-desc">AC servicing & repair</div><div class="card-footer"><span class="price">₹449</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="house wiring" data-category="home" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🔌</div><img src="/images/wiring.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Electrician</div><div class="card-title">House Wiring</div><div class="card-desc">Complete wiring & setup</div><div class="card-footer"><span class="price">₹799</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- PLUMBER -->
+<div class="card" data-name="plumber" data-category="plumber" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🔧</div><img src="/images/plumber.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Plumber</div><div class="card-title">Plumber</div><div class="card-desc">General plumbing services</div><div class="card-footer"><span class="price">₹399</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="tap repair" data-category="plumber" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🚿</div><img src="/images/tap-repair.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Plumber</div><div class="card-title">Tap Repair</div><div class="card-desc">Fix leaking taps & faucets</div><div class="card-footer"><span class="price">₹199</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="pipe leak" data-category="plumber" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">💧</div><img src="/images/pipe-leak.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Plumber</div><div class="card-title">Pipe Leakage Fix</div><div class="card-desc">Repair broken & leaking pipes</div><div class="card-footer"><span class="price">₹299</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="water tank" data-category="plumber" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🪣</div><img src="/images/water-tank.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Plumber</div><div class="card-title">Water Tank Connection</div><div class="card-desc">Tank pipe connection setup</div><div class="card-footer"><span class="price">₹499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="drain cleaning" data-category="plumber" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🌀</div><img src="/images/drain.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Plumber</div><div class="card-title">Drain Cleaning</div><div class="card-desc">Remove blockages & clogs</div><div class="card-footer"><span class="price">₹349</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- CLEANING -->
+<div class="card" data-name="home cleaning" data-category="cleaning" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🧹</div><img src="/images/home-cleaning.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Cleaning</div><div class="card-title">Home Cleaning</div><div class="card-desc">Full home deep clean</div><div class="card-footer"><span class="price">₹799</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="pest control" data-category="cleaning" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🐛</div><img src="/images/pest.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Cleaning</div><div class="card-title">Pest Control</div><div class="card-desc">Insect & pest elimination</div><div class="card-footer"><span class="price">₹599</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="office cleaning" data-category="cleaning" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🏢</div><img src="/images/office.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Cleaning</div><div class="card-title">Office Cleaning</div><div class="card-desc">Workplace cleaning service</div><div class="card-footer"><span class="price">₹1299</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- VEHICLE -->
+<div class="card" data-name="mechanic" data-category="vehicle" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🚗</div><img src="/images/mechanic.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Vehicle</div><div class="card-title">Car Mechanic</div><div class="card-desc">Vehicle repair at doorstep</div><div class="card-footer"><span class="price">₹699</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="tyre repair" data-category="vehicle" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🔩</div><img src="/images/tyer.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Vehicle</div><div class="card-title">Tyre Repair</div><div class="card-desc">Puncture fix & replacement</div><div class="card-footer"><span class="price">₹499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="car service" data-category="vehicle" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🔧</div><img src="/images/car-service.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Vehicle</div><div class="card-title">Car General Service</div><div class="card-desc">Full checkup & servicing</div><div class="card-footer"><span class="price">₹1499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- OUTDOOR -->
+<div class="card" data-name="gardener" data-category="outdoor" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🌿</div><img src="/images/garden.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Gardening</div><div class="card-title">Gardener</div><div class="card-desc">Garden upkeep & care</div><div class="card-footer"><span class="price">₹349</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="lawn cutting" data-category="outdoor" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">✂️</div><img src="/images/lawn.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Gardening</div><div class="card-title">Lawn Cutting</div><div class="card-desc">Grass trimming & lawn care</div><div class="card-footer"><span class="price">₹499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="plant care" data-category="outdoor" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🌸</div><img src="/images/lawn.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Gardening</div><div class="card-title">Plant Maintenance</div><div class="card-desc">Watering & fertilizing</div><div class="card-footer"><span class="price">₹399</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="balcony garden" data-category="outdoor" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🪴</div><img src="/images/balcony.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Gardening</div><div class="card-title">Balcony Gardening</div><div class="card-desc">Small space garden setup</div><div class="card-footer"><span class="price">₹699</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- EVENT -->
+<div class="card" data-name="event" data-category="event" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🎊</div><img src="/images/event.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Event</div><div class="card-title">Event Management</div><div class="card-desc">Professional event planning</div><div class="card-footer"><span class="price">₹999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="wedding planning" data-category="event" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">💍</div><img src="/images/wedding-plan.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Event</div><div class="card-title">Wedding Planning</div><div class="card-desc">Complete wedding management</div><div class="card-footer"><span class="price">₹4999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="birthday party" data-category="event" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🎂</div><img src="/images/birthday.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Event</div><div class="card-title">Birthday Party</div><div class="card-desc">Party setup & decoration</div><div class="card-footer"><span class="price">₹1999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="catering" data-category="event" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🍽️</div><img src="/images/catering.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Event</div><div class="card-title">Catering Service</div><div class="card-desc">Food for events & functions</div><div class="card-footer"><span class="price">₹2999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="dj music" data-category="event" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🎧</div><img src="/images/dj-music.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Event</div><div class="card-title">DJ & Music</div><div class="card-desc">Sound system & DJ setup</div><div class="card-footer"><span class="price">₹2499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="decoration" data-category="event" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🎀</div><img src="/images/decoration.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Event</div><div class="card-title">Decoration</div><div class="card-desc">Stage & venue decoration</div><div class="card-footer"><span class="price">₹1499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="corporate event" data-category="event" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🏢</div><img src="/images/corporate.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Event</div><div class="card-title">Corporate Events</div><div class="card-desc">Office & business events</div><div class="card-footer"><span class="price">₹5999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="photography" data-category="event" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">📷</div><img src="/images/photographer.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Event</div><div class="card-title">Photography</div><div class="card-desc">Photo & video coverage</div><div class="card-footer"><span class="price">₹3999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- CARPENTER -->
+<div class="card" data-name="door repair" data-category="carpenter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🚪</div><img src="/images/carpenter.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Carpenter</div><div class="card-title">Door Repair</div><div class="card-desc">Fix door alignment & hinges</div><div class="card-footer"><span class="price">₹399</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="furniture repair" data-category="carpenter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🪑</div><img src="/images/furniture.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Carpenter</div><div class="card-title">Furniture Repair</div><div class="card-desc">Table, chair & sofa fixing</div><div class="card-footer"><span class="price">₹599</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="wardrobe" data-category="carpenter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🗄️</div><img src="/images/wadrobe.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Carpenter</div><div class="card-title">Wardrobe Installation</div><div class="card-desc">Cupboard fitting & setup</div><div class="card-footer"><span class="price">₹999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="custom furniture" data-category="carpenter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🪵</div><img src="/images/custom.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Carpenter</div><div class="card-title">Custom Furniture</div><div class="card-desc">Made-to-order wood furniture</div><div class="card-footer"><span class="price">₹1999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- PAINTER -->
+<div class="card" data-name="exterior painting" data-category="painter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🏠</div><img src="/images/painter.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Painter</div><div class="card-title">Exterior Painting</div><div class="card-desc">Outside house painting</div><div class="card-footer"><span class="price">₹2999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="wood polish" data-category="painter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🪵</div><img src="/images/wood.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Painter</div><div class="card-title">Wood Polishing</div><div class="card-desc">Polish doors & furniture</div><div class="card-footer"><span class="price">₹1499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="paint removal" data-category="painter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🧽</div><img src="/images/paint-removal.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Painter</div><div class="card-title">Paint Removal</div><div class="card-desc">Remove old paint layers</div><div class="card-footer"><span class="price">₹999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="wall painting" data-category="painter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🎨</div><img src="/images/wall-painting-services.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Painter</div><div class="card-title">Wall Painting</div><div class="card-desc">Interior & exterior painting</div><div class="card-footer"><span class="price">₹1499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="wall putty" data-category="painter" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🪣</div><img src="/images/wall-putty.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Painter</div><div class="card-title">Wall Putty</div><div class="card-desc">Smooth finish before painting</div><div class="card-footer"><span class="price">₹1999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- TEACHING -->
+<div class="card" data-name="home tutor" data-category="teaching" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">📚</div><img src="/images/teaching.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Teaching</div><div class="card-title">Home Tutor</div><div class="card-desc">Personal tutoring at home</div><div class="card-footer"><span class="price">₹299</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="online tutor" data-category="teaching" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">💻</div><img src="/images/online.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Teaching</div><div class="card-title">Online Tutor</div><div class="card-desc">Live classes & doubt clearing</div><div class="card-footer"><span class="price">₹199</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="language classes" data-category="teaching" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🌏</div><img src="/images/language.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Teaching</div><div class="card-title">Language Classes</div><div class="card-desc">English, Hindi, French & more</div><div class="card-footer"><span class="price">₹249</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="music classes" data-category="teaching" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🎵</div><img src="/images/music.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Teaching</div><div class="card-title">Music Classes</div><div class="card-desc">Guitar, keyboard, vocals</div><div class="card-footer"><span class="price">₹349</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- HEALTH -->
+<div class="card" data-name="doctor visit" data-category="health" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🏥</div><img src="/images/doctor.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Health</div><div class="card-title">Doctor Home Visit</div><div class="card-desc">General physician at home</div><div class="card-footer"><span class="price">₹499</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="nursing care" data-category="health" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">💊</div><img src="/images/nursing.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Health</div><div class="card-title">Nursing Care</div><div class="card-desc">Professional home nursing</div><div class="card-footer"><span class="price">₹599</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="physiotherapy" data-category="health" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🧘</div><img src="/images/phisiyptheorphy.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Health</div><div class="card-title">Physiotherapy</div><div class="card-desc">Home physio sessions</div><div class="card-footer"><span class="price">₹699</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="lab test" data-category="health" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🧪</div><img src="/images/lab-test.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Health</div><div class="card-title">Lab Test at Home</div><div class="card-desc">Blood test & sample collection</div><div class="card-footer"><span class="price">₹299</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<!-- BEAUTY -->
+<div class="card" data-name="haircut" data-category="beauty" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">✂️</div><img src="/images/beauty.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Beauty</div><div class="card-title">Haircut at Home</div><div class="card-desc">Professional haircut & styling</div><div class="card-footer"><span class="price">₹199</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="facial" data-category="beauty" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🧖</div><img src="/images/faciall.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Beauty</div><div class="card-title">Facial & Cleanup</div><div class="card-desc">Skin care & face treatment</div><div class="card-footer"><span class="price">₹399</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="bridal makeup" data-category="beauty" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">👰</div><img src="/images/bridal.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Beauty</div><div class="card-title">Bridal Makeup</div><div class="card-desc">Complete bridal look at home</div><div class="card-footer"><span class="price">₹1999</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+<div class="card" data-name="mehendi" data-category="beauty" onclick="openService(this)">
+  <div class="card-img"><div class="icon-blob">🌿</div><img src="/images/mehndi.jpg"></div>
+  <div class="card-body"><div class="cat-tag">Beauty</div><div class="card-title">Mehendi</div><div class="card-desc">Bridal & party mehendi designs</div><div class="card-footer"><span class="price">₹299</span><span class="book-pill">Book →</span></div></div>
+</div>
+ 
+</div>
+ 
+<!-- BOTTOM SHEET POPUP -->
+<div id="popOverlay" style="display:none;position:fixed;inset:0;background:rgba(45,32,19,.55);z-index:999;align-items:flex-end;justify-content:center;">
+  <div class="pop-sheet">
+    <button class="pop-close-x" onclick="closePopup()">✕</button>
+    <div class="pop-handle"></div>
+    <img id="popImg" src="" class="pop-img">
+    <div class="pop-body">
+      <div class="pop-top-row">
+        <div class="pop-name" id="popName">Service</div>
+        <div class="pop-price-tag" id="popPriceTag">₹499</div>
+      </div>
+      <div class="pop-cat-badge" id="popCatBadge">Category</div>
+      <p class="pop-desc">Professional service delivered right at your doorstep. Experienced and background-verified experts available for same-day or scheduled bookings.</p>
+      <div class="pop-perks">
+        <div class="perk"><span class="perk-icon">✅</span><span class="perk-text">Verified Expert</span></div>
+        <div class="perk"><span class="perk-icon">🕐</span><span class="perk-text">Same-day Booking</span></div>
+        <div class="perk"><span class="perk-icon">🛡️</span><span class="perk-text">Insured Work</span></div>
+        <div class="perk"><span class="perk-icon">⭐</span><span class="perk-text">Top Rated</span></div>
+      </div>
+      <div class="pop-actions">
+        <button class="btn-main" onclick="goToDetails()">View Details & Book →</button>
+        <button class="btn-sec" onclick="closePopup()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<script>
+var catLabels={home:"Electrician",plumber:"Plumber",cleaning:"Cleaning",vehicle:"Vehicle",outdoor:"Gardening",event:"Event",carpenter:"Carpenter",painter:"Painter",teaching:"Teaching",health:"Health",beauty:"Beauty"};
+ 
+function updateCount(){
+  var v=Array.from(document.querySelectorAll(".card")).filter(c=>c.style.display!=="none").length;
+  document.getElementById("resultInfo").textContent=v+" service"+(v!==1?"s":"")+" found";
+}
+ 
+function openService(card){
+  var name=card.getAttribute("data-name");
+  var price=card.querySelector(".price").innerText;
+  var img=card.querySelector("img").src;
+  var cat=card.getAttribute("data-category");
+  document.getElementById("popName").innerText=name.charAt(0).toUpperCase()+name.slice(1);
+  document.getElementById("popPriceTag").innerText=price;
+  document.getElementById("popImg").src=img;
+  document.getElementById("popCatBadge").innerText=catLabels[cat]||cat;
+  var o=document.getElementById("popOverlay");
+  o.style.display="flex";
+  o._data={name,price,img,category:cat};
+}
+ 
+function closePopup(){document.getElementById("popOverlay").style.display="none";}
+ 
+function goToDetails(){
+  var d=document.getElementById("popOverlay")._data;
+  localStorage.setItem("serviceName",d.name);
+  localStorage.setItem("servicePrice",d.price);
+  localStorage.setItem("serviceImg",d.img);
+  localStorage.setItem("serviceCategory",d.category);
+  window.location.href="details.html";
+}
+ 
+document.getElementById("popOverlay").addEventListener("click",function(e){if(e.target===this)closePopup();});
+ 
+function searchService(){
+  var v=document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".card").forEach(c=>{c.style.display=c.getAttribute("data-name").includes(v)?"":"none";});
+  updateCount();
+}
+ 
+function filterCat(cat,btn){
+  document.querySelectorAll(".cat-chip").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".card").forEach(c=>{c.style.display=(cat==="all"||c.getAttribute("data-category")===cat)?"":"none";});
+  updateCount();
+}
+ 
+function goHome(){window.location.href="index.html";}
+updateCount();
+</script>
+</body>
+</html>
+
